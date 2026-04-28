@@ -1,0 +1,48 @@
+/* QLThuVien - Custom Styles */
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+}
+
+.card {
+    border-radius: 10px;
+}
+
+.table thead th {
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+}
+
+/* Sticky table header inside scrollable div */
+.sticky-top {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+/* Book cover placeholder */
+.book-placeholder {
+    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+}
+
+/* Highlight selected rows */
+tr.table-primary td {
+    background-color: #cfe2ff !important;
+}
+
+/* Responsive image in table */
+.table img {
+    display: block;
+    margin: auto;
+}
+
+footer {
+    font-size: 0.85rem;
+}

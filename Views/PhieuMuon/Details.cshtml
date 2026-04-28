@@ -1,0 +1,90 @@
+@model QLThuVien.Models.ViewModels.PhieuMuonChiTietViewModel
+@{
+    ViewData["Title"] = $"Phiếu Mượn PM{Model.MaPhieuMuon:D3}";
+}
+
+<div class="d-flex align-items-center mb-4">
+    <a asp-controller="PhieuMuon" asp-action="Index" class="btn btn-outline-secondary me-3">
+        <i class="fa fa-arrow-left"></i>
+    </a>
+    <i class="fa fa-file-alt fa-2x text-primary me-3"></i>
+    <h2 class="mb-0">Chi tiết Phiếu Mượn</h2>
+</div>
+
+<!-- Phiếu mượn - thiết kế theo mẫu tt.png -->
+<div class="card shadow border-0 mx-auto" style="max-width:750px">
+    <div class="card-header bg-primary text-white text-center py-3">
+        <h4 class="mb-0 fw-bold"><i class="fa fa-book me-2"></i>PHIẾU MƯỢN SÁCH</h4>
+    </div>
+    <div class="card-body p-4">
+        <!-- Header info -->
+        <div class="row mb-3 align-items-center">
+            <div class="col-auto">
+                <span class="text-muted me-2">Mã phiếu:</span>
+                <span class="badge bg-success fs-6 px-3 py-2 fw-bold">PM@(Model.MaPhieuMuon.ToString("D3"))</span>
+            </div>
+            <div class="col"></div>
+            <div class="col-auto">
+                <span class="text-muted me-2">Ngày mượn:</span>
+                <span class="border rounded px-3 py-2 fw-semibold">
+                    @Model.NgayMuon?.ToString("dd/MM/yyyy")
+                </span>
+            </div>
+        </div>
+
+        <div class="mb-4 p-3 bg-light rounded">
+            <span class="text-muted me-2">Người mượn:</span>
+            <span class="fs-5 fw-semibold">@Model.TenDocGia</span>
+        </div>
+
+        <!-- Bảng sách - đúng layout ảnh tt.png -->
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle text-center">
+                <thead class="table-primary">
+                    <tr>
+                        <th style="width:60px">Mã</th>
+                        <th>Tên HH</th>
+                        <th style="width:120px">Hình</th>
+                        <th>NXB</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var sach in Model.DanhSachSach)
+                    {
+                        <tr>
+                            <td>
+                                <span class="fw-bold text-danger fs-5">@sach.MaSach</span>
+                            </td>
+                            <td class="text-start fw-semibold">@sach.TenSach</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(sach.AnhBia))
+                                {
+                                    <img src="@sach.AnhBia" alt="@sach.TenSach"
+                                         style="width:80px;height:105px;object-fit:cover" class="rounded shadow-sm" />
+                                }
+                                else
+                                {
+                                    <div class="bg-light border rounded d-inline-flex align-items-center justify-content-center"
+                                         style="width:80px;height:105px">
+                                        <i class="fa fa-book fa-2x text-muted"></i>
+                                    </div>
+                                }
+                            </td>
+                            <td class="text-muted small">@(sach.TenNXB ?? "—")</td>
+                        </tr>
+                    }
+                    @if (!Model.DanhSachSach.Any())
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted">Không có sách nào trong phiếu mượn này.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-muted text-end small mt-2">
+            Tổng: <strong>@Model.DanhSachSach.Count</strong> cuốn sách
+        </div>
+    </div>
+</div>

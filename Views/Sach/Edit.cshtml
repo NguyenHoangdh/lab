@@ -1,0 +1,114 @@
+@model QLThuVien.Models.Sach
+@{
+    ViewData["Title"] = "Sửa thông tin sách";
+}
+
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" class="btn btn-outline-secondary me-3"><i class="fa fa-arrow-left"></i></a>
+    <i class="fa fa-edit fa-2x text-warning me-3"></i>
+    <h2 class="mb-0">Sửa thông tin sách</h2>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <input asp-for="MaSach" type="hidden" />
+            <input asp-for="AnhBia" type="hidden" id="currentAnhBia" />
+
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <div class="mb-3">
+                        <label asp-for="TenSach" class="form-label fw-semibold"></label>
+                        <input asp-for="TenSach" class="form-control" />
+                        <span asp-validation-for="TenSach" class="text-danger small"></span>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="TacGia" class="form-label fw-semibold"></label>
+                            <input asp-for="TacGia" class="form-control" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ISBN" class="form-label fw-semibold">ISBN</label>
+                            <input asp-for="ISBN" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="MaNXB" class="form-label fw-semibold"></label>
+                            <select asp-for="MaNXB" asp-items="ViewBag.MaNXB" class="form-select">
+                                <option value="">-- Chọn nhà xuất bản --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="NamXuatBan" class="form-label fw-semibold"></label>
+                            <input asp-for="NamXuatBan" type="number" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="TriGia" class="form-label fw-semibold"></label>
+                            <div class="input-group">
+                                <input asp-for="TriGia" type="number" class="form-control" />
+                                <span class="input-group-text">₫</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="NgayNhap" class="form-label fw-semibold"></label>
+                            <input asp-for="NgayNhap" type="date" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Ảnh bìa sách</label>
+                    <div class="border rounded p-3 text-center bg-light" style="min-height:200px">
+                        @if (!string.IsNullOrEmpty(Model.AnhBia))
+                        {
+                            <img id="previewImg" src="@Model.AnhBia" alt="Ảnh bìa hiện tại"
+                                 class="img-fluid rounded" style="max-height:180px;object-fit:cover" />
+                        }
+                        else
+                        {
+                            <img id="previewImg" src="#" alt="Preview" class="img-fluid rounded mb-2 d-none" style="max-height:180px;object-fit:cover" />
+                            <div id="uploadPlaceholder">
+                                <i class="fa fa-image fa-4x text-muted mb-2 d-block"></i>
+                                <small class="text-muted">Chưa có ảnh bìa</small>
+                            </div>
+                        }
+                    </div>
+                    <label class="form-label mt-2 fw-semibold">Đổi ảnh bìa (tùy chọn)</label>
+                    <input type="file" name="anhBiaFile" id="anhBiaFile" accept="image/*"
+                           class="form-control" onchange="previewImage(this)" />
+                    <small class="text-muted">Để trống nếu không muốn thay đổi ảnh.</small>
+                </div>
+            </div>
+
+            <hr />
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-warning">
+                    <i class="fa fa-save me-2"></i>Cập nhật
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+function previewImage(input) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+            const img = document.getElementById('previewImg');
+            img.src = e.target.result;
+            img.classList.remove('d-none');
+            const ph = document.getElementById('uploadPlaceholder');
+            if (ph) ph.classList.add('d-none');
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+</script>
+}

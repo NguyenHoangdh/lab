@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="p-5 mb-4 bg-primary text-white rounded-3">
+    <div class="container-fluid py-3">
+        <h1 class="display-5 fw-bold"><i class="fa fa-book me-3"></i>Hệ thống Quản lý Thư viện</h1>
+        <p class="col-md-8 fs-4">Quản lý sách, phiếu mượn và tra cứu thông tin nhanh chóng.</p>
+        <a class="btn btn-light btn-lg me-2" asp-controller="Sach" asp-action="Index">
+            <i class="fa fa-book-open me-2"></i>Quản lý Sách
+        </a>
+        <a class="btn btn-outline-light btn-lg" asp-controller="PhieuMuon" asp-action="Tao">
+            <i class="fa fa-plus me-2"></i>Lập phiếu mượn
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <i class="fa fa-book fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Quản lý Sách</h5>
+                <p class="card-text text-muted">Xem, thêm, sửa, xóa thông tin sách trong thư viện.</p>
+                <a class="btn btn-primary" asp-controller="Sach" asp-action="Index">Truy cập</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <i class="fa fa-file-alt fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Phiếu Mượn</h5>
+                <p class="card-text text-muted">Lập phiếu mượn sách cho độc giả.</p>
+                <a class="btn btn-success" asp-controller="PhieuMuon" asp-action="Index">Truy cập</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <i class="fa fa-chart-bar fa-3x text-warning mb-3"></i>
+                <h5 class="card-title">Thống kê</h5>
+                <p class="card-text text-muted">Thống kê sách đang mượn theo nhà xuất bản.</p>
+                <a class="btn btn-warning text-white" href="/nha-xuat-ban/thong-ke-sach-muon">Truy cập</a>
+            </div>
+        </div>
+    </div>
+</div>

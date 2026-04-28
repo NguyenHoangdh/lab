@@ -1,0 +1,66 @@
+@model List<QLThuVien.Controllers.GroupMember>
+@{
+    ViewData["Title"] = "Giới thiệu nhóm";
+}
+
+<div class="d-flex align-items-center mb-4">
+    <i class="fa fa-users fa-2x text-primary me-3"></i>
+    <h2 class="mb-0">Giới thiệu nhóm</h2>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <table class="table mb-0">
+            <tbody>
+                <tr>
+                    <th class="text-muted" style="width:200px">Tên nhóm</th>
+                    <td class="fw-semibold">@ViewBag.TenNhom</td>
+                </tr>
+                <tr>
+                    <th class="text-muted">Môn học</th>
+                    <td>@ViewBag.MonHoc</td>
+                </tr>
+                <tr>
+                    <th class="text-muted">Giáo viên hướng dẫn</th>
+                    <td>@ViewBag.GiaoVien</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<h5 class="mb-3"><i class="fa fa-id-card me-2 text-primary"></i>Danh sách thành viên</h5>
+<div class="table-responsive shadow-sm rounded">
+    <table class="table table-striped table-hover align-middle mb-0">
+        <thead class="table-primary">
+            <tr>
+                <th>#</th>
+                <th>MSSV</th>
+                <th>Họ và tên</th>
+                <th>Email</th>
+                <th>Vai trò</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td><code>@Model[i].MaSV</code></td>
+                    <td class="fw-semibold">@Model[i].HoTen</td>
+                    <td><a href="mailto:@Model[i].Email">@Model[i].Email</a></td>
+                    <td>
+                        @if (Model[i].VaiTro == "Nhóm trưởng")
+                        {
+                            <span class="badge bg-primary">@Model[i].VaiTro</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">@Model[i].VaiTro</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
